@@ -1,27 +1,312 @@
-<!DOCTYPE html><html lang="bn">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Privacy Policy</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="Privacy Policy for Play points pro by Md Abu Sayeed Munna." />
+  <title>Privacy Policy — Play points pro</title>
+  <style>
+    :root {
+      --bg: #08111f;
+      --surface: rgba(17, 29, 49, .88);
+      --surface-2: #14233a;
+      --text: #edf4ff;
+      --muted: #a8b6ca;
+      --line: rgba(180, 204, 235, .14);
+      --accent: #58d6c5;
+      --accent-2: #78a9ff;
+      --shadow: 0 22px 70px rgba(0, 0, 0, .28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 10% 0%, rgba(42, 112, 145, .24), transparent 36%),
+        radial-gradient(ellipse at 100% 12%, rgba(89, 99, 190, .20), transparent 34%),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.72;
+      min-height: 100vh;
+    }
+    body.light {
+      --bg: #f2f6fb;
+      --surface: rgba(255,255,255,.92);
+      --surface-2: #edf3f9;
+      --text: #172338;
+      --muted: #596a80;
+      --line: rgba(32, 57, 88, .13);
+      --accent: #087f76;
+      --accent-2: #315fbd;
+      --shadow: 0 22px 60px rgba(28, 48, 76, .10);
+      background: radial-gradient(ellipse at 10% 0%, rgba(69, 195, 180, .13), transparent 36%),
+                  radial-gradient(ellipse at 100% 12%, rgba(85, 119, 212, .11), transparent 34%), var(--bg);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(1080px, calc(100% - 36px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--text); font-weight: 750; letter-spacing: -.3px; }
+    .brand-mark {
+      display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px;
+      color: #06131b; font-weight: 900; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 7px 22px rgba(88, 214, 197, .20);
+    }
+    .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    button, .button {
+      border: 1px solid var(--line); border-radius: 12px; padding: 9px 13px;
+      color: var(--text); background: var(--surface-2); font: inherit; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    button:hover, .button:hover { transform: translateY(-2px); border-color: var(--accent); text-decoration: none; }
+    .hero { padding: 72px 0 34px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 16%, transparent); }
+    h1 { margin: 15px 0 10px; max-width: 760px; font-size: clamp(37px, 6vw, 64px); line-height: 1.05; letter-spacing: -2.5px; }
+    .hero p { max-width: 690px; color: var(--muted); font-size: 17px; margin: 0; }
+    .meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 25px; }
+    .pill { padding: 7px 12px; border: 1px solid var(--line); background: var(--surface); border-radius: 99px; color: var(--muted); font-size: 12px; }
+    .layout { display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: 24px; align-items: start; padding: 20px 0 76px; }
+    .sidebar, .policy-card, .contact-card, .notice { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); backdrop-filter: blur(18px); }
+    .sidebar { position: sticky; top: 88px; border-radius: 18px; padding: 18px; }
+    .sidebar strong { display: block; font-size: 12px; color: var(--muted); letter-spacing: 1.2px; text-transform: uppercase; margin: 2px 8px 12px; }
+    .sidebar a { display: block; padding: 8px 10px; border-radius: 9px; color: var(--muted); font-size: 13px; }
+    .sidebar a:hover { color: var(--text); background: var(--surface-2); text-decoration: none; }
+    .content { min-width: 0; }
+    .notice { border-radius: 16px; padding: 17px 20px; margin-bottom: 16px; border-left: 3px solid var(--accent); color: var(--muted); font-size: 13px; }
+    .policy-card { border-radius: 20px; padding: clamp(22px, 4vw, 38px); }
+    .section { padding: 0 0 25px; margin: 0 0 25px; border-bottom: 1px solid var(--line); scroll-margin-top: 94px; }
+    .section:last-child { padding-bottom: 0; margin-bottom: 0; border: 0; }
+    h2 { margin: 0 0 10px; font-size: 21px; letter-spacing: -.4px; }
+    p { margin: 8px 0; }
+    ul { margin: 10px 0 0; padding-left: 21px; color: var(--muted); }
+    li { padding: 3px 0; }
+    .muted { color: var(--muted); }
+    .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 17px; }
+    .contact-item { display: block; padding: 15px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); min-width: 0; }
+    .contact-label { display: block; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-size: 10px; font-weight: 800; margin-bottom: 5px; }
+    .contact-value { display: block; color: var(--text); font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+    .contact-item:hover { border-color: var(--accent); text-decoration: none; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); padding: 24px 0 34px; font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 10px 16px; border-radius: 99px; background: var(--text); color: var(--bg); font-size: 13px; font-weight: 750; transition: .25s ease; z-index: 20; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 760px) {
+      .hero { padding-top: 48px; }
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; display: flex; gap: 5px; overflow-x: auto; white-space: nowrap; padding: 10px; }
+      .sidebar strong { display: none; }
+      .sidebar a { flex: 0 0 auto; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .topbar-inner { min-height: 62px; }
+      .brand span:last-child { font-size: 14px; }
+      button, .button { padding: 8px 10px; }
+    }
+    @media print {
+      .topbar, .sidebar, .actions, .toast { display: none !important; }
+      body { background: #fff !important; color: #111 !important; }
+      .hero { padding: 12px 0; }
+      .layout { display: block; padding: 0; }
+      .policy-card, .notice { box-shadow: none; background: #fff !important; color: #222 !important; border: 0; }
+      .section { break-inside: avoid; }
+      a { color: #111; }
+    }
+  </style>
 </head>
-<body><h1>প্রাইভেসি পলিসি</h1>
-<p>শেষ হালনাগাদ: play points hub</p><p>এই প্রাইভেসি পলিসি আমাদের অ্যাপ ব্যবহারকারীদের তথ্য কীভাবে সংগ্রহ, ব্যবহার ও সংরক্ষণ করা হয়—তা ব্যাখ্যা করে। আমাদের অ্যাপটি মূলত বিভিন্ন ধরনের ট্রাকের পয়েন্ট কালেক্ট করার সুবিধা প্রদান করে।</p><h2>১. আমরা কী তথ্য সংগ্রহ করি</h2>
-<p>আমরা ব্যবহারকারীদের কাছ থেকে <strong>শুধুমাত্র নাম</strong> সংগ্রহ করি, যা অ্যাকাউন্ট তৈরি করার জন্য প্রয়োজন।</p>
-<ul>
-  <li>নাম (User Name)</li>
-</ul>
-<p>আমরা এর বাইরে কোনো ব্যক্তিগত তথ্য যেমন ফোন নম্বর, ইমেইল, ঠিকানা, লোকেশন, ছবি বা ডিভাইস সংক্রান্ত তথ্য সংগ্রহ করি না।</p><h2>২. তথ্য ব্যবহারের উদ্দেশ্য</h2>
-<p>সংগ্রহকৃত নাম ব্যবহার করা হয়:</p>
-<ul>
-  <li>ইউজার অ্যাকাউন্ট সনাক্ত করার জন্য</li>
-  <li>ট্রাক পয়েন্ট সিস্টেম পরিচালনার জন্য</li>
-</ul><h2>৩. তথ্য শেয়ারিং</h2>
-<p>আমরা কোনো অবস্থাতেই ব্যবহারকারীদের তথ্য তৃতীয় পক্ষের সাথে শেয়ার, বিক্রি বা হস্তান্তর করি না।</p><h2>৪. তথ্য সংরক্ষণ ও নিরাপত্তা</h2>
-<p>আমরা ব্যবহারকারীদের নাম নিরাপদভাবে সংরক্ষণ করার চেষ্টা করি। যেহেতু আমরা সীমিত তথ্য সংগ্রহ করি, তাই তথ্য অপব্যবহারের ঝুঁকি খুবই কম।</p><h2>৫. শিশুদের তথ্য</h2>
-<p>আমাদের অ্যাপটি শিশুদের জন্য আলাদাভাবে লক্ষ্য করা নয়। তবে যেহেতু আমরা কোনো সংবেদনশীল তথ্য সংগ্রহ করি না, তাই এটি নিরাপদ।</p><h2>৬. ব্যবহারকারীর অধিকার</h2>
-<p>ব্যবহারকারী চাইলে যেকোনো সময় তার অ্যাকাউন্ট মুছে ফেলতে বা নাম পরিবর্তন করতে পারবেন।</p><h2>৭. প্রাইভেসি পলিসি পরিবর্তন</h2>
-<p>প্রয়োজনে আমরা এই প্রাইভেসি পলিসি আপডেট করতে পারি। পরিবর্তন হলে অ্যাপের মাধ্যমে জানানো হবে।</p><h2>৮. যোগাযোগ</h2>
-<p>এই প্রাইভেসি পলিসি সম্পর্কে আপনার কোনো প্রশ্ন এবং যেকোনো সাহায্য লাগলে আমাদের সাথে যোগাযোগ করুন:</p>
-  <p>▁▂▄▅▆𓆩𝚃𝚑𝚎 unknown 𝚂𝚚𝚞𝚊𝚍𓆪 ▆▅▄▂▁
-    এই এই টিম আপনাদের সব সময় পাশে আছে</p>
-<p>Email: challenger111sbm@gmail.com</p></body>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Play points pro home">
+        <span class="brand-mark">P</span><span>Play points pro</span>
+      </a>
+      <div class="actions">
+        <button id="langBtn" type="button">বাংলা</button>
+        <button id="themeBtn" type="button" aria-label="Toggle light and dark theme">☼ Theme</button>
+        <button id="copyBtn" type="button">Copy Policy</button>
+        <button id="printBtn" type="button">Print</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <span class="eyebrow"><span class="dot"></span><span data-en="Privacy & Transparency" data-bn="গোপনীয়তা ও স্বচ্ছতা">Privacy &amp; Transparency</span></span>
+      <h1 data-en="Privacy Policy" data-bn="প্রাইভেসি পলিসি">Privacy Policy</h1>
+      <p data-en="This policy explains how Play points pro handles information when you use the app. We aim to keep the experience simple, transparent, and respectful of your privacy."
+         data-bn="এই নীতিমালায় Play points pro অ্যাপ ব্যবহার করার সময় তথ্য কীভাবে ব্যবস্থাপনা করা হয় তা ব্যাখ্যা করা হয়েছে। আমরা সহজ, স্বচ্ছ এবং ব্যবহারকারীর গোপনীয়তার প্রতি শ্রদ্ধাশীল অভিজ্ঞতা দিতে চাই।">This policy explains how Play points pro handles information when you use the app. We aim to keep the experience simple, transparent, and respectful of your privacy.</p>
+      <div class="meta">
+        <span class="pill" data-en="App: Play points pro" data-bn="অ্যাপ: Play points pro">App: Play points pro</span>
+        <span class="pill" data-en="Developer: Md Abu Sayeed Munna" data-bn="ডেভেলপার: Md Abu Sayeed Munna">Developer: Md Abu Sayeed Munna</span>
+        <span class="pill" data-en="Last updated: December 29, 2026" data-bn="সর্বশেষ হালনাগাদ: ২৯ ডিসেম্বর, ২০২৬">Last updated: December 29, 2026</span>
+      </div>
+    </section>
+
+    <div class="layout">
+      <nav class="sidebar" aria-label="Policy sections">
+        <strong data-en="On this page" data-bn="এই পৃষ্ঠায়">On this page</strong>
+        <a href="#intro" data-en="Overview" data-bn="পরিচিতি">Overview</a>
+        <a href="#data" data-en="Information" data-bn="তথ্য">Information</a>
+        <a href="#purchases" data-en="Purchases" data-bn="কেনাকাটা">Purchases</a>
+        <a href="#sharing" data-en="Sharing" data-bn="তথ্য শেয়ার">Sharing</a>
+        <a href="#security" data-en="Security & retention" data-bn="নিরাপত্তা ও সংরক্ষণ">Security &amp; retention</a>
+        <a href="#children" data-en="Children" data-bn="শিশুদের গোপনীয়তা">Children</a>
+        <a href="#changes" data-en="Policy updates" data-bn="নীতিমালা পরিবর্তন">Policy updates</a>
+        <a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
+      </nav>
+
+      <div class="content">
+        <div class="notice" data-en="Transparency note: Google Play currently displays “No data collected” and “No data shared with third parties” in this app’s Data safety section. This policy must be updated if the app’s actual data practices or features change."
+             data-bn="স্বচ্ছতার নোট: Google Play-এ বর্তমানে এই অ্যাপের Data safety অংশে “No data collected” এবং “No data shared with third parties” দেখানো হয়েছে। অ্যাপের বাস্তব তথ্য ব্যবহারের পদ্ধতি বা ফিচার পরিবর্তন হলে এই নীতিমালাও হালনাগাদ করতে হবে।">Transparency note: Google Play currently displays “No data collected” and “No data shared with third parties” in this app’s Data safety section. This policy must be updated if the app’s actual data practices or features change.</div>
+
+        <article class="policy-card" id="policyText">
+          <section class="section" id="intro">
+            <h2 data-en="1. Overview" data-bn="১. পরিচিতি">1. Overview</h2>
+            <p data-en="Play points pro is an independent companion app that provides information, tips, and guidance related to rewards, offers, and points. It is not an official Google app and is not affiliated with, endorsed by, or sponsored by Google LLC. Google Play and Google Play Points are trademarks of Google LLC."
+               data-bn="Play points pro হলো রিওয়ার্ড, অফার এবং পয়েন্ট সম্পর্কিত তথ্য, টিপস ও নির্দেশনা দেওয়ার একটি স্বতন্ত্র সহায়ক অ্যাপ। এটি Google-এর অফিসিয়াল অ্যাপ নয় এবং Google LLC-এর সঙ্গে অনুমোদিত, সমর্থিত বা স্পনসরকৃত কোনো সম্পর্ক নেই। Google Play ও Google Play Points হলো Google LLC-এর ট্রেডমার্ক।">Play points pro is an independent companion app that provides information, tips, and guidance related to rewards, offers, and points. It is not an official Google app and is not affiliated with, endorsed by, or sponsored by Google LLC. Google Play and Google Play Points are trademarks of Google LLC.</p>
+          </section>
+
+          <section class="section" id="data">
+            <h2 data-en="2. Information we collect" data-bn="২. আমরা যে তথ্য সংগ্রহ করি">2. Information we collect</h2>
+            <p data-en="According to the app’s current Google Play Data safety declaration, Play points pro does not collect personal or sensitive user data through the app and does not share user data with third parties. The app does not ask you to submit personal information to use its general guidance features."
+               data-bn="Google Play-এ অ্যাপটির বর্তমান Data safety ঘোষণার ভিত্তিতে, Play points pro অ্যাপের মাধ্যমে ব্যবহারকারীর ব্যক্তিগত বা সংবেদনশীল তথ্য সংগ্রহ করে না এবং তৃতীয় পক্ষের সঙ্গে ব্যবহারকারীর তথ্য শেয়ার করে না। সাধারণ নির্দেশনামূলক ফিচার ব্যবহারের জন্য অ্যাপটি আপনার কাছে ব্যক্তিগত তথ্য জমা দিতে বলে না।">According to the app’s current Google Play Data safety declaration, Play points pro does not collect personal or sensitive user data through the app and does not share user data with third parties. The app does not ask you to submit personal information to use its general guidance features.</p>
+            <p class="muted" data-en="If a future version introduces sign-in, analytics, advertising, crash reporting, cloud storage, or other data-processing features, this section and the Google Play Data safety form will be updated before or when those features are released."
+               data-bn="ভবিষ্যতে কোনো সংস্করণে সাইন-ইন, অ্যানালিটিক্স, বিজ্ঞাপন, ক্র্যাশ রিপোর্টিং, ক্লাউড স্টোরেজ বা অন্য কোনো তথ্য প্রক্রিয়াকরণের ফিচার যুক্ত হলে, সেই ফিচার প্রকাশের আগে বা প্রকাশের সময় এই অংশ এবং Google Play Data safety ফর্ম হালনাগাদ করা হবে।">If a future version introduces sign-in, analytics, advertising, crash reporting, cloud storage, or other data-processing features, this section and the Google Play Data safety form will be updated before or when those features are released.</p>
+          </section>
+
+          <section class="section" id="purchases">
+            <h2 data-en="3. In-app purchases" data-bn="৩. অ্যাপের ভেতরের কেনাকাটা">3. In-app purchases</h2>
+            <p data-en="The app listing may offer in-app purchases. Where a purchase is available, payment is handled by Google Play through its billing system. Payment card, bank, or other payment credentials are not requested by this privacy policy or collected directly by the app. Google may process purchase and payment information under its own terms and privacy policy."
+               data-bn="অ্যাপের তালিকায় ইন-অ্যাপ পারচেজ থাকতে পারে। কেনাকাটার সুবিধা থাকলে পেমেন্ট Google Play-এর বিলিং সিস্টেমের মাধ্যমে পরিচালিত হয়। এই নীতিমালার অধীনে অ্যাপ সরাসরি আপনার কার্ড, ব্যাংক বা অন্য পেমেন্টের গোপন তথ্য চায় বা সংগ্রহ করে না। Google তাদের নিজস্ব শর্তাবলি ও প্রাইভেসি পলিসি অনুযায়ী কেনাকাটা ও পেমেন্ট-সংক্রান্ত তথ্য প্রক্রিয়া করতে পারে।">The app listing may offer in-app purchases. Where a purchase is available, payment is handled by Google Play through its billing system. Payment card, bank, or other payment credentials are not requested by this privacy policy or collected directly by the app. Google may process purchase and payment information under its own terms and privacy policy.</p>
+            <p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" data-en="Read Google’s Privacy Policy" data-bn="Google-এর প্রাইভেসি পলিসি পড়ুন">Read Google’s Privacy Policy</a></p>
+          </section>
+
+          <section class="section" id="sharing">
+            <h2 data-en="4. Data sharing and external links" data-bn="৪. তথ্য শেয়ার ও বাইরের লিংক">4. Data sharing and external links</h2>
+            <p data-en="We do not sell, rent, or share personal user data collected through the app. The app may refer you to Google Play or other external websites for information or services. Those services operate under their own privacy policies, which we encourage you to review."
+               data-bn="অ্যাপের মাধ্যমে সংগৃহীত ব্যবহারকারীর ব্যক্তিগত তথ্য আমরা বিক্রি, ভাড়া বা শেয়ার করি না। তথ্য বা সেবার জন্য অ্যাপ থেকে Google Play অথবা অন্য কোনো বাইরের ওয়েবসাইটে যাওয়ার লিংক থাকতে পারে। এসব সেবা তাদের নিজস্ব প্রাইভেসি পলিসি অনুযায়ী পরিচালিত হয়; সেগুলো পড়ে নেওয়ার অনুরোধ করছি।">We do not sell, rent, or share personal user data collected through the app. The app may refer you to Google Play or other external websites for information or services. Those services operate under their own privacy policies, which we encourage you to review.</p>
+          </section>
+
+          <section class="section" id="security">
+            <h2 data-en="5. Data security and retention" data-bn="৫. তথ্যের নিরাপত্তা ও সংরক্ষণ">5. Data security and retention</h2>
+            <p data-en="Because the current app declaration states that personal user data is not collected, we do not maintain a personal-data database for the app’s general features. We take reasonable care to keep the app and its published information reliable. No digital service can guarantee absolute security."
+               data-bn="অ্যাপের বর্তমান ঘোষণায় ব্যক্তিগত ব্যবহারকারীর তথ্য সংগ্রহ না করার কথা বলা হয়েছে। তাই অ্যাপের সাধারণ ফিচারের জন্য আমরা ব্যক্তিগত তথ্যের কোনো ডেটাবেস সংরক্ষণ করি না। অ্যাপ ও প্রকাশিত তথ্য নির্ভরযোগ্য রাখতে আমরা যুক্তিসংগত সতর্কতা অবলম্বন করি। কোনো ডিজিটাল সেবাই শতভাগ নিরাপত্তার নিশ্চয়তা দিতে পারে না।">Because the current app declaration states that personal user data is not collected, we do not maintain a personal-data database for the app’s general features. We take reasonable care to keep the app and its published information reliable. No digital service can guarantee absolute security.</p>
+          </section>
+
+          <section class="section" id="children">
+            <h2 data-en="6. Children’s privacy" data-bn="৬. শিশুদের গোপনীয়তা">6. Children’s privacy</h2>
+            <p data-en="Play points pro is not designed to collect personal information from children. If you believe a child has provided personal information to us, please contact us so we can review the matter."
+               data-bn="Play points pro শিশুদের কাছ থেকে ব্যক্তিগত তথ্য সংগ্রহ করার জন্য তৈরি করা হয়নি। কোনো শিশু আমাদের কাছে ব্যক্তিগত তথ্য দিয়েছে বলে মনে হলে, বিষয়টি পর্যালোচনার জন্য অনুগ্রহ করে আমাদের সঙ্গে যোগাযোগ করুন।">Play points pro is not designed to collect personal information from children. If you believe a child has provided personal information to us, please contact us so we can review the matter.</p>
+          </section>
+
+          <section class="section" id="changes">
+            <h2 data-en="7. Changes to this policy" data-bn="৭. এই নীতিমালার পরিবর্তন">7. Changes to this policy</h2>
+            <p data-en="We may revise this Privacy Policy when the app’s features, legal requirements, or data practices change. The updated version will be published on this page with a revised “Last updated” date."
+               data-bn="অ্যাপের ফিচার, আইনি প্রয়োজনীয়তা বা তথ্য ব্যবহারের পদ্ধতি পরিবর্তন হলে আমরা এই প্রাইভেসি পলিসি সংশোধন করতে পারি। সংশোধিত সংস্করণ এই পৃষ্ঠায় নতুন “সর্বশেষ হালনাগাদ” তারিখসহ প্রকাশ করা হবে।">We may revise this Privacy Policy when the app’s features, legal requirements, or data practices change. The updated version will be published on this page with a revised “Last updated” date.</p>
+          </section>
+
+          <section class="section" id="contact">
+            <h2 data-en="8. Contact us" data-bn="৮. যোগাযোগ">8. Contact us</h2>
+            <p data-en="For questions, support, or privacy-related requests about Play points pro, contact the developer or support team using the details below."
+               data-bn="Play points pro সম্পর্কে কোনো প্রশ্ন, সহায়তা বা প্রাইভেসি-সংক্রান্ত অনুরোধ থাকলে নিচের তথ্য ব্যবহার করে ডেভেলপার বা সাপোর্ট টিমের সঙ্গে যোগাযোগ করুন।">For questions, support, or privacy-related requests about Play points pro, contact the developer or support team using the details below.</p>
+            <div class="contact-grid">
+              <a class="contact-item" href="mailto:abusayeedmunna02@gmail.com">
+                <span class="contact-label" data-en="Developer / Support email" data-bn="ডেভেলপার / সাপোর্ট ইমেইল">Developer / Support email</span>
+                <span class="contact-value">abusayeedmunna02@gmail.com</span>
+              </a>
+              <a class="contact-item" href="tel:+8801767793049">
+                <span class="contact-label" data-en="Support phone" data-bn="সাপোর্ট ফোন">Support phone</span>
+                <span class="contact-value">+880 1767-793049</span>
+              </a>
+              <div class="contact-item">
+                <span class="contact-label" data-en="Support team" data-bn="সাপোর্ট টিম">Support team</span>
+                <span class="contact-value">The Unknown Squad 999</span>
+              </div>
+              <a class="contact-item" id="telegramLink" href="#" target="_blank" rel="noopener noreferrer">
+                <span class="contact-label" data-en="Telegram channel" data-bn="টেলিগ্রাম চ্যানেল">Telegram channel</span>
+                <span class="contact-value">The Unknown Squad 999 ↗</span>
+              </a>
+            </div>
+          </section>
+
+          <section class="section" style="border:0; margin:0; padding:0;">
+            <h2 data-en="Important disclaimer" data-bn="গুরুত্বপূর্ণ ঘোষণা">Important disclaimer</h2>
+            <p data-en="Play points pro does not create, add, transfer, or guarantee Google Play Points. Your points balance, eligibility, offers, and redemption options are controlled by Google Play and may vary by country and account. Always check the official Google Play app for your actual balance and available rewards."
+               data-bn="Play points pro Google Play Points তৈরি, যোগ বা স্থানান্তর করে না এবং কোনো পয়েন্ট পাওয়ার নিশ্চয়তা দেয় না। আপনার পয়েন্ট ব্যালেন্স, যোগ্যতা, অফার ও রিডিম করার সুযোগ Google Play নিয়ন্ত্রণ করে এবং দেশ ও অ্যাকাউন্টভেদে ভিন্ন হতে পারে। প্রকৃত ব্যালেন্স ও রিওয়ার্ড দেখতে সবসময় Google Play-এর অফিসিয়াল অ্যাপ যাচাই করুন।">Play points pro does not create, add, transfer, or guarantee Google Play Points. Your points balance, eligibility, offers, and redemption options are controlled by Google Play and may vary by country and account. Always check the official Google Play app for your actual balance and available rewards.</p>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Play points pro · Md Abu Sayeed Munna</span>
+      <span data-en="Independent app · Not affiliated with Google LLC" data-bn="স্বতন্ত্র অ্যাপ · Google LLC-এর সঙ্গে সম্পর্কিত নয়">Independent app · Not affiliated with Google LLC</span>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite">Policy copied</div>
+
+  <script>
+    (() => {
+      const langBtn = document.getElementById('langBtn');
+      const themeBtn = document.getElementById('themeBtn');
+      const copyBtn = document.getElementById('copyBtn');
+      const printBtn = document.getElementById('printBtn');
+      const toast = document.getElementById('toast');
+      let language = 'en';
+
+      function setLanguage(next) {
+        language = next;
+        document.documentElement.lang = next;
+        document.querySelectorAll('[data-en][data-bn]').forEach((element) => {
+          element.innerHTML = element.dataset[next];
+        });
+        langBtn.textContent = next === 'en' ? 'বাংলা' : 'English';
+        copyBtn.textContent = next === 'en' ? 'Copy Policy' : 'পলিসি কপি';
+        printBtn.textContent = next === 'en' ? 'Print' : 'প্রিন্ট';
+        themeBtn.textContent = next === 'en' ? '☼ Theme' : '☼ থিম';
+        document.title = next === 'en' ? 'Privacy Policy — Play points pro' : 'প্রাইভেসি পলিসি — Play points pro';
+      }
+      langBtn.addEventListener('click', () => setLanguage(language === 'en' ? 'bn' : 'en'));
+      themeBtn.addEventListener('click', () => document.body.classList.toggle('light'));
+      printBtn.addEventListener('click', () => window.print());
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        window.setTimeout(() => toast.classList.remove('show'), 1900);
+      }
+      copyBtn.addEventListener('click', async () => {
+        const textToCopy = document.getElementById('policyText').innerText;
+        try {
+          await navigator.clipboard.writeText(textToCopy);
+          showToast(language === 'en' ? 'Policy copied' : 'পলিসি কপি হয়েছে');
+        } catch (error) {
+          const textarea = document.createElement('textarea');
+          textarea.value = textToCopy;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          textarea.remove();
+          showToast(language === 'en' ? 'Policy copied' : 'পলিসি কপি হয়েছে');
+        }
+      });
+
+      // Replace this placeholder with the real Telegram channel URL before publishing.
+      const TELEGRAM_CHANNEL_URL = 'https://t.me/alhamdulillah122sbm';
+      document.getElementById('telegramLink').href =the unknown squad;
+      setLanguage('en');
+    })();
+  </script>
+</body>
 </html>
